@@ -255,45 +255,44 @@ npm run db:studio    # Open Prisma Studio GUI
 ## Concepts covered from class
 
 **Routing**
+
 - File-based routing with the App Router
 - Route groups — `(app)` groups dashboard/transactions/reports under a shared layout without affecting the URL
 - Dynamic segments — `[id]` for the transaction API routes
 - Multiple layouts — root layout (fonts, providers) and app layout (sidebar, header)
 
 **Rendering strategies**
+
 - SSG with `force-static` — landing page pre-built at deploy time
 - SSR with `force-dynamic` — dashboard and transactions always fresh
 - ISR with `revalidate = 60` — reports page cached and rebuilt every minute
 
 **Server Actions**
+
 - `"use server"` directive on the actions file
 - `FormData` received directly — no JSON serialisation needed
 - `revalidatePath()` called after mutations to refresh cached pages
 - `useTransition()` on the client to show pending state without blocking the UI
 
 **API routes**
+
 - Route handlers in `route.ts` files
 - All four HTTP methods — GET, POST, PUT/PATCH, DELETE
 - Structured response format with `success`, `data`, and `error` fields
 - Proper status codes (201 for create, 404 for not found, 400 for bad input, 500 for server errors)
 
 **Database**
+
 - Prisma 7 ORM with Neon PostgreSQL
 - Connection via `PrismaNeon` adapter (serverless-compatible)
 - Singleton pattern to avoid creating too many connections during hot reloads
 - `prisma.config.ts` for connection URL (Prisma 7 no longer uses schema.prisma for this)
 
 **Other Next.js features**
+
 - `loading.tsx` — automatic loading skeletons between navigations
 - `metadata` exports for page titles (`"Dashboard — Mintly"` pattern)
 - `async params` — awaiting `searchParams` in page components (Next.js 16 requirement)
 - `proxy.ts` — Next.js 16's replacement for `middleware.ts`, adds security headers
 
 ---
-
-## Assumptions and limitations
-
-- No authentication — this is a single-user app for learning purposes
-- Currency is fixed to Indian Rupees (₹)
-- Neon requires a free account; there is no local database fallback
-- The month filter only goes back to January 2026 (where the seed data starts)
