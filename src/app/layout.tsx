@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   title: { default: "Mintly", template: "%s — Mintly" },
   description: "Personal finance tracker — manage income, expenses, and savings in one clean dashboard.",
   keywords: ["finance", "budget", "expense tracker", "income", "savings"],
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
